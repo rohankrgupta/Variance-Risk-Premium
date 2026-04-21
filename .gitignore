@@ -1,0 +1,38 @@
+# -----------------------------------------------------------------------------
+# .gitignore for the VRP Phase 1 project.
+# -----------------------------------------------------------------------------
+# We commit source + the final notebook, but NOT:
+#   - virtualenv, caches, compiled bytecode
+#   - raw data parquet (regenerable from yfinance, keeps repo light)
+#   - Jupyter checkpoint noise
+#   - IDE metadata
+# -----------------------------------------------------------------------------
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data — regenerable from yfinance, don't bloat the repo
+data/*.parquet
+data/*.csv
+!data/.gitkeep
+
+# NOTE: figures/*.png ARE committed so the README renders on GitHub.
+# If you regenerate them, `git add figures/*.png` and commit.
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
